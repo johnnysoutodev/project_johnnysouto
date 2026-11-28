@@ -1,15 +1,19 @@
-import { Component, PLATFORM_ID, computed, inject } from '@angular/core';
+import { Component, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ConsentService } from '../../core/consent/consent';
 
 /**
- * Barra de consentimento de cookies (27/09/2026, a pedido do Johnny) - widget global
- * (mesmo grupo de `ScrollToTop`, montado direto em `app.html`), nao faz parte de nenhuma
- * secao de conteudo. Aparece em QUALQUER dominio (producao, preview da Vercel,
- * `localhost`), mesmo o GA4 em si so carregando de verdade em producao (gate de hostname
- * dentro de `window.loadGoogleAnalytics`, `index.html`) - deliberado, pro Johnny
- * conseguir testar o banner num preview antes do merge (mesma tecnica de QA ja usada
- * pro menu mobile: subir preview, testar no celular).
+ * Aviso de cookies - widget global (mesmo grupo de `ScrollToTop`, montado direto em
+ * `app.html`), nao faz parte de nenhuma secao de conteudo.
+ *
+ * So informativo (28/11/2026, a pedido do Johnny): o GA4 carrega sempre em producao
+ * (`index.html`), sem depender de escolha do usuario, e o aviso aparece em TODO acesso
+ * ao site, com um unico botao "Ok". O "Ok" so fecha o aviso nesta visita - nada e
+ * gravado (nem `localStorage`, nem cookie), entao o proximo carregamento da pagina
+ * mostra o aviso de novo. Navegacao interna (ancoras) nao recarrega o `App`, entao o
+ * aviso nao volta a cada clique dentro da mesma visita.
+ *
+ * Aparece em qualquer dominio (producao, preview da Vercel, `localhost`), pro Johnny
+ * conseguir testar num preview antes do merge.
  */
 @Component({
   selector: 'app-cookie-consent-banner',
@@ -18,19 +22,13 @@ import { ConsentService } from '../../core/consent/consent';
 })
 export class CookieConsentBanner {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  protected readonly consent = inject(ConsentService);
+  private readonly dismissed = signal(false);
 
-  /** So no browser (nunca no HTML prerenderizado - evita flash pra quem ja aceitou
-   * antes) e so enquanto a escolha ainda nao foi feita nesta visita. */
-  protected readonly showBanner = computed(
-    () => this.isBrowser && this.consent.status() === 'unknown',
-  );
+  /** So no browser (nunca no HTML prerenderizado: o botao "Ok" nao funcionaria antes da
+   * hidratacao) e so ate o usuario clicar em "Ok" nesta visita. */
+  protected readonly showBanner = computed(() => this.isBrowser && !this.dismissed());
 
-  protected accept(): void {
-    this.consent.accept();
-  }
-
-  protected decline(): void {
-    this.consent.decline();
+  protected dismiss(): void {
+    this.dismissed.set(true);
   }
 }
