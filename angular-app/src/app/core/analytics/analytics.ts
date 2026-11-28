@@ -22,8 +22,7 @@ export class AnalyticsService {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /**
-   * No-op silencioso se `gtag` ainda nao carregou (fora de producao, ver `index.html`,
-   * ou consentimento ainda nao aceito, ver `core/consent/consent.ts`) - mesma degradacao
+   * No-op silencioso se `gtag` nao existe (fora de producao, ver `index.html`) - mesma degradacao
    * silenciosa ja usada pro proprio GA4 (sem erro, so nao envia dado nenhum).
    */
   trackEvent(name: string, params?: Record<string, string>): void {
