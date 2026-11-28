@@ -4,6 +4,8 @@ Todas as mudanças relevantes do projeto. Formato [Keep a Changelog](https://kee
 
 ## [Não lançado]
 
+## [2.3.3] - 2026-11-28
+
 ### Alterado
 - Aviso de cookies passa a ser só informativo: texto novo ("Aviso de Cookies"), um único botão "Ok" e o aviso aparece em todo acesso ao site (o "Ok" só fecha o aviso naquela visita, nada é gravado). O Google Analytics (GA4) fica sempre ativo em produção, sem depender de aceite.
 
