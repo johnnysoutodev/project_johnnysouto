@@ -4,6 +4,8 @@ Todas as mudanças relevantes do projeto. Formato [Keep a Changelog](https://kee
 
 ## [Não lançado]
 
+## [2.3.2] - 2026-11-28
+
 ### Adicionado
 - `site-factory/`: motor reutilizável para criar landing pages em Angular a partir de um brief (texto + link do Figma). Inclui o contrato `site-spec.json` (schema + validador), o `verifier` com Playwright e axe, template de brief e o mapeador de Figma por API REST (todas as páginas do arquivo; token em `~/.config/site-factory/.env`, fora do repositório).
 - Agentes `intake`, `designer`, `builder` e `verifier` em `.claude/agents/`; skills `angular-conventions`, `landing-sections` e `changelog`.
