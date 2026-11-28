@@ -53,6 +53,7 @@ Todas as mudanças relevantes do projeto. Formato [Keep a Changelog](https://kee
 
 ### Segurança
 - `angular-app`: atualizada a família `@angular/*` para 22.2.1 (dentro de `^22.1.0`) e aplicado `npm audit fix` sem `--force`, zerando o `npm audit` (antes: 2 críticas, 3 altas, 2 moderadas). Corrige DoS por SSR no `@angular/router` e no `@angular/platform-server`, prototype pollution/RCE no `piscina` (via `@angular/build`), DoS no `brace-expansion` e falhas no `fast-uri` e no `ip-address`. Só o `package-lock.json` mudou; sem `overrides`.
+- Raiz: removido o `rimraf` (devDependency sem uso em scripts, workflows ou código), única origem de `glob` e `minimatch` vulneráveis (GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249; 3 moderadas). Removido também o `overrides` de `minimatch`, que prendia a faixa vulnerável `^9`. `npm audit` da raiz zerado sem `--force`.
 
 ### Removido
 - `docs/design-tokens.css`: duplicado e desatualizado; os tokens vivem em `angular-app/src/styles/_tokens.scss`.

@@ -67,7 +67,7 @@ Espelha a estrutura de `src/`, mas com JS/CSS concatenados e minificados (`scrip
 - **Front-end:** HTML5, CSS3, JavaScript vanilla, Materialize CSS, Font Awesome.
 - **Build/automação:** Grunt 1.6.1, com os plugins:
   - `grunt-contrib-clean`, `grunt-contrib-concat`, `grunt-contrib-copy`, `grunt-contrib-cssmin`, `grunt-contrib-uglify`, `grunt-contrib-watch`, `grunt-image`.
-- **Dependências de desenvolvimento adicionais** (`devDependencies`, aparentemente não usadas diretamente pelo `gruntfile.js` atual): `clean-css`, `fs-extra`, `html-minifier-terser`, `rimraf`, `sharp`, `terser`.
+- **Dependências de desenvolvimento adicionais** (`devDependencies`, aparentemente não usadas diretamente pelo `gruntfile.js` atual): `clean-css`, `fs-extra`, `html-minifier-terser`, `sharp`, `terser` (`rimraf` removido: sem uso e com vulnerabilidades).
 - **Node:** versão fixada em `20` via `.nvmrc`.
 - **Overrides de segurança** no `package.json`: `lodash >=4.17.24` e `minimatch ^9.0.5`, aplicados para resolver vulnerabilidades transitivas (documentado em `docs/agent-rules/resolved-vulnerability.md`).
 - **Deploy:** Vercel (projeto `project-johnnysouto`, `cleanUrls: true`).
@@ -150,7 +150,7 @@ Agentes existentes:
 - **Sem scripts de teste, lint ou build no `package.json`**: o único script é um placeholder (`"test": "echo ... && exit 1"`). O pipeline de CI depende apenas de `npm audit`; não há verificação automatizada de que o site builda ou funciona corretamente antes do deploy.
 - **Pipeline de CI não gera o `public/` a partir do `src/`**: o Grunt não é executado nos workflows — presume-se que `public/` é atualizado manualmente/localmente antes do commit, o que é uma fonte comum de divergência entre `src/` e `public/`.
 - **Tasks `compile` e `publish` do Grunt são idênticas** — redundância a simplificar.
-- **`devDependencies` (`sharp`, `terser`, `html-minifier-terser`, `clean-css`, `fs-extra`, `rimraf`) não são usadas pelo `gruntfile.js` atual** — parecem preparação para uma futura migração do pipeline de build para scripts Node puro, ou dependências órfãs.
+- **`devDependencies` (`sharp`, `terser`, `html-minifier-terser`, `clean-css`, `fs-extra`) não são usadas pelo `gruntfile.js` atual** — parecem preparação para uma futura migração do pipeline de build para scripts Node puro, ou dependências órfãs.
 - **`.vercel/project.json` versionado**: normalmente esse arquivo é ignorado pelo git (contém IDs específicos do ambiente local da Vercel CLI).
 
 ## 10. Log de evolução deste documento
