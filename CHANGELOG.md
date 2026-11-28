@@ -53,6 +53,7 @@ Todas as mudanças relevantes do projeto. Formato [Keep a Changelog](https://kee
 
 ### Segurança
 - `angular-app`: atualizada a família `@angular/*` para 22.2.1 (dentro de `^22.1.0`) e aplicado `npm audit fix` sem `--force`, zerando o `npm audit` (antes: 2 críticas, 3 altas, 2 moderadas). Corrige DoS por SSR no `@angular/router` e no `@angular/platform-server`, prototype pollution/RCE no `piscina` (via `@angular/build`), DoS no `brace-expansion` e falhas no `fast-uri` e no `ip-address`. Só o `package-lock.json` mudou; sem `overrides`.
+- `angular-app`: família `@angular/*` atualizada para 22.3.0 (dentro de `^22.1.0`) e `npm audit fix` sem `--force`, zerando o `npm audit` (antes: 5 altas, 12 moderadas, 1 baixa). Corrige `@modelcontextprotocol/server` e `zod` (via `@angular/cli`), `vite` (via `@angular/build`), `undici`, `fast-uri` e `@vitest/mocker`. Adicionado `overrides` de `minimatch` `^11.0.1` restrito ao `typescript-eslint` (fixado em 8.67.0, que pede o `minimatch` `^10` vulnerável a GHSA-g3hv-75wg-m249); remover quando o `typescript-eslint` for atualizado para ≥ 8.73.
 
 ### Removido
 - `docs/design-tokens.css`: duplicado e desatualizado; os tokens vivem em `angular-app/src/styles/_tokens.scss`.
