@@ -1,6 +1,6 @@
 {
   "name": "project_johnnysouto",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -47,5 +47,10 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "8.67.0",
     "vitest": "^4.0.8"
+  },
+  "overrides": {
+    "typescript-eslint": {
+      "minimatch": "^11.0.1"
+    }
   }
 }
